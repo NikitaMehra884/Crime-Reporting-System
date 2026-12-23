@@ -12,7 +12,19 @@
 
 A full-stack, role-based **Crime Reporting System (CRS)** that enables citizens to securely submit incident reports with mandatory GPS verification and digital evidence, track case progress through a unique reference ID, and view full audit timelines—while authorized **Police Officers** and **Administrators** manage investigations through a protected dashboard with automated email notifications.
 
-> **Live Demo:** [https://crime-reporting-system-ru26.vercel.app/](https://crime-reporting-system-ru26.vercel.app/)
+---
+
+## Local Development Login Credentials (Police & Admin)
+
+> **Important:** These accounts are for **local development/demo only** (`backend/database/crs.db`). Change these passwords before deploying to any public environment.
+
+| Role | Username | Email | Password |
+| --- | --- | --- | --- |
+| **Admin (Demo)** | `nikita` | `nikitamehra767@gmail.com` | `nikita@987` |
+| **Police Officer** | `dev_police` | `police.dev@civicshield.local` | `Crs!mJLHanvR8-qUl9UA9a` |
+| **Backup Dev Admin** | `dev_admin` | `admin.dev@civicshield.local` | `Crs!ALb9kbMZXhIuxC3c9a` |
+
+*(Complaint alert emails are also routed to `nikitamehra767@gmail.com`. Because email addresses must be unique in SQLite, `nikitamehra767@gmail.com` is assigned to the Admin account; use `dev_police` for separate Police login testing. If running on a fresh database, run `cd backend; npm.cmd run seed:dev`.)*
 
 ---
 
