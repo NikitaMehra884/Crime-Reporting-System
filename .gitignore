@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Uploaded Images
+uploads/
+**/uploads/
+
+# SQLite databases
+backend/data/*.sqlite*
+backend/database/*.db*
+**/*.sqlite
+**/*.sqlite-wal
+**/*.sqlite-shm
+**/*.db
+**/*.db-wal
+**/*.db-shm
+
+# Environment variables
+.env
+**/.env
+
+# System files
+.DS_Store
+Thumbs.db
