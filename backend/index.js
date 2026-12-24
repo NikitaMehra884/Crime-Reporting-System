@@ -62,6 +62,24 @@ app.use('/api', apiLimiter);
 app.use('/api/login', authLimiter);
 app.use('/api/register', authLimiter);
 
+// Ensure SQLite schema is initialized in serverless environments (e.g. Vercel)
+let schemaInitPromise = null;
+app.use('/api', async (req, res, next) => {
+  if (db.dbStatus.connected) return next();
+  try {
+    if (!schemaInitPromise) {
+      schemaInitPromise = db.ensureSchema().catch((err) => {
+        schemaInitPromise = null;
+        throw err;
+      });
+    }
+    await schemaInitPromise;
+    return next();
+  } catch (err) {
+    return next();
+  }
+});
+
 // Health check endpoint (never reports healthy if SQLite is unreachable)
 app.get('/api/health', async (req, res) => {
   try {
@@ -117,9 +135,21 @@ async function startServer() {
     console.error(`❌ SQLite startup failed [${details.code || 'DB_ERROR'}]: ${details.message}`);
   }
 
-  app.listen(config.port, () => {
-    console.log(`CRS Backend running on port ${config.port}`);
+  const host = '0.0.0.0';
+  const server = app.listen(config.port, host, () => {
+    console.log(`CRS Backend running on http://${host}:${config.port}`);
   });
+
+  const shutdown = (signal) => {
+    console.log(`${signal} received. Closing server and SQLite database...`);
+    server.close(async () => {
+      await db.closeDb().catch(() => {});
+      process.exit(0);
+    });
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 if (require.main === module) {

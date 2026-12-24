@@ -1,20 +1,20 @@
 import axios from 'axios';
 
-const DEFAULT_PROD_API = 'https://crime-backend-ptv8.onrender.com';
 const DEFAULT_DEV_API = 'http://localhost:5000';
 
+const isLocalhost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
 export const API_BASE_URL = (
-  process.env.REACT_APP_API_URL ||
-  (typeof window !== 'undefined' && window.location.hostname === 'localhost'
-    ? DEFAULT_DEV_API
-    : DEFAULT_PROD_API)
+  process.env.REACT_APP_API_URL || (isLocalhost ? DEFAULT_DEV_API : '')
 ).replace(/\/+$/, '');
 
 export const TOKEN_STORAGE_KEY = 'crs_token';
 export const USER_STORAGE_KEY = 'crs_user';
 
 const apiClient = axios.create({
-  baseURL: `${API_BASE_URL}/api`,
+  baseURL: API_BASE_URL ? `${API_BASE_URL}/api` : '/api',
   timeout: 30000,
 });
 
